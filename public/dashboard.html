@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="sidebar-logo">TASKFLOW</h2>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">
+                    ▦ Overview
+                </a>
+
+                <a href="#create-task" class="nav-link">
+                    ＋ Create Task
+                </a>
+
+                <a href="#my-tasks" class="nav-link">
+                    ▤ My Tasks
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    ◷ Analytics
+                </a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main" id="overview">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Welcome to Your Workspace</h1>
+                    <p>Organize your work. Achieve your goals.</p>
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+            </header>
+
+            <!-- Dashboard Summary -->
+            <section class="summary-section" id="analytics">
+
+                <div class="summary-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="summary-card pending">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="summary-card progress">
+                    <h3>In Progress</h3>
+                    <p id="progressTasks">0</p>
+                </div>
+
+                <div class="summary-card completed">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Completion Rate</h3>
+                    <p id="completionRate">0%</p>
+                </div>
+
+            </section>
+
+            <!-- Create Task -->
+            <section class="task-form-card" id="create-task">
+
+                <h2>Create New Task</h2>
+
+                <form id="taskForm">
+
+                    <label for="title">Task Title</label>
+                    <input type="text" id="title"
+                        placeholder="Enter task title" required>
+
+                    <label for="description">Description</label>
+                    <textarea id="description"
+                        placeholder="Enter task description"></textarea>
+
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate">
+
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <button type="submit">Add Task</button>
+
+                </form>
+
+                <p id="taskMessage"></p>
+
+            </section>
+
+            <!-- My Tasks -->
+            <section class="tasks-section" id="my-tasks">
+
+                <h2>My Tasks</h2>
+
+                <div class="task-controls">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tasks..."
+                    >
+
+                    <select id="filterPriority">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                    <select id="filterStatus">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="sortTasks">
+                        <option value="default">Sort By</option>
+                        <option value="due-asc">Due Date (Earliest First)</option>
+                        <option value="due-desc">Due Date (Latest First)</option>
+                        <option value="priority-desc">Priority (High to Low)</option>
+                        <option value="priority-asc">Priority (Low to High)</option>
+                    </select>
+
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
