@@ -66,6 +66,8 @@ if (loginForm) {
 
             if (response.ok) {
                 localStorage.setItem("token", data.token);
+                localStorage.setItem("userName", data.user.name);
+
                 window.location.href = "dashboard.html";
             }
 
@@ -85,6 +87,14 @@ if (taskForm) {
 
     if (!token) {
         window.location.href = "login.html";
+    }
+
+    // PERSONALIZED WELCOME MESSAGE
+    const welcomeMessage = document.getElementById("welcomeMessage");
+    const userName = localStorage.getItem("userName");
+
+    if (welcomeMessage && userName) {
+        welcomeMessage.textContent = `Let's make progress, ${userName}!`;
     }
 
     const taskList = document.getElementById("taskList");
@@ -324,6 +334,7 @@ if (taskForm) {
 
             if (response.status === 401) {
                 localStorage.removeItem("token");
+                localStorage.removeItem("userName");
                 window.location.href = "login.html";
                 return;
             }
@@ -587,6 +598,7 @@ if (taskForm) {
 
     logoutBtn.addEventListener("click", () => {
         localStorage.removeItem("token");
+        localStorage.removeItem("userName");
         window.location.href = "login.html";
     });
 
